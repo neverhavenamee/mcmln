@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLN111 MCQ Studio - Ôn thi trắc nghiệm triết học Mác-Lênin</title>
+    <!-- Meta Descriptions SEO -->
+    <meta name="description" content="Ứng dụng ôn thi trắc nghiệm Triết học Mác-Lênin MLN111 cao cấp với 581 câu hỏi đầy đủ đáp án, chế độ luyện tập, thi thử có tính thời gian và thống kê kết quả học tập chi tiết.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Background Elements for Premium Glassmorphism Look -->
+    <div class="glow-bg bg-purple"></div>
+    <div class="glow-bg bg-cyan"></div>
+    <div class="glow-bg bg-pink"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>MLN111</h1>
+                    <span>MCQ Studio</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="dashboard-view" id="nav-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Bảng điều khiển
+                </button>
+                <button class="nav-item" data-target="practice-view" id="nav-practice">
+                    <i class="fa-solid fa-book-open"></i> Luyện tập
+                </button>
+                <button class="nav-item" data-target="exam-view" id="nav-exam">
+                    <i class="fa-solid fa-file-signature"></i> Thi thử
+                </button>
+                <button class="nav-item" data-target="review-view" id="nav-review">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Ôn tập câu sai
+                </button>
+                <button class="nav-item" data-target="search-view" id="nav-search">
+                    <i class="fa-solid fa-magnifying-glass"></i> Tra cứu câu hỏi
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="theme-toggle-btn" aria-label="Đổi giao diện sáng/tối">
+                    <i class="fa-solid fa-moon"></i> <span>Giao diện tối</span>
+                </button>
+                <div class="author-tag">
+                    <p>Designed with <i class="fa-solid fa-heart text-pink"></i></p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Mobile Header -->
+            <header class="mobile-header">
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="mobile-brand">
+                    <h2>MLN111 MCQ</h2>
+                </div>
+                <button class="mobile-theme-btn" id="mobile-theme-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </header>
+
+            <!-- VIEW 1: DASHBOARD -->
+            <section class="app-view active" id="dashboard-view">
+                <div class="view-header animate-fade-in">
+                    <h2 class="view-title">Chào mừng đến với MLN111 MCQ Studio</h2>
+                    <p class="view-subtitle">Theo dõi tiến trình học tập và kiểm tra kiến thức Triết học Mác-Lênin.</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid animate-fade-in">
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-percent"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Tỷ lệ chính xác</span>
+                            <h3 class="stat-value" id="stat-accuracy">0%</h3>
+                            <span class="stat-desc">Tính trên câu đã làm</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Đã hoàn thành</span>
+                            <h3 class="stat-value" id="stat-completed">0/581</h3>
+                            <div class="stat-progress-container">
+                                <div class="stat-progress-bar" id="stat-progress-bar" style="width: 0%"></div>
+                            </div>
+                            <span class="stat-desc" id="stat-percent-complete">0% tổng số câu hỏi</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon pink">
+                            <i class="fa-solid fa-bookmark"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Đã lưu trữ (Bookmarks)</span>
+                            <h3 class="stat-value" id="stat-bookmarks">0</h3>
+                            <span class="stat-desc">Các câu gắn cờ để xem lại</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon cyan">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-label">Số câu trả lời sai</span>
+                            <h3 class="stat-value" id="stat-wrong">0</h3>
+                            <span class="stat-desc">Cần ôn tập gấp để sửa sai</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Start & Recent Activity -->
+                <div class="dashboard-layouts animate-fade-in">
+                    <!-- Quick Start Panel -->
+                    <div class="panel glass">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-bolt text-purple"></i> Bắt đầu nhanh Luyện tập</h3>
+                        </div>
+                        <div class="panel-body">
+                            <p class="panel-desc">Cấu hình nhanh phạm vi câu hỏi và bắt đầu luyện tập học thuộc đáp án ngay lập tức.</p>
+                            
+                            <div class="form-group">
+                                <label for="practice-range">Chọn phạm vi câu hỏi:</label>
+                                <select id="practice-range" class="form-select">
+                                    <option value="all">Toàn bộ 581 câu hỏi</option>
+                                    <option value="1-100">Câu hỏi 1 - 100</option>
+                                    <option value="101-200">Câu hỏi 101 - 200</option>
+                                    <option value="201-300">Câu hỏi 201 - 300</option>
+                                    <option value="301-400">Câu hỏi 301 - 400</option>
+                                    <option value="401-500">Câu hỏi 401 - 500</option>
+                                    <option value="501-581">Câu hỏi 501 - 581</option>
+                                    <option value="bookmarks">Chỉ câu đã lưu (Bookmarks)</option>
+                                    <option value="wrong">Chỉ câu đã trả lời sai</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group checkbox-group">
+                                    <label class="switch">
+                                        <input type="checkbox" id="practice-shuffle">
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <span class="checkbox-label">Xáo trộn câu hỏi ngẫu nhiên</span>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary btn-block" id="start-practice-btn">
+                                <i class="fa-solid fa-play"></i> Bắt đầu học ngay
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Exam Start Panel -->
+                    <div class="panel glass">
+                        <div class="panel-header">
+                            <h3><i class="fa-solid fa-medal text-cyan"></i> Bắt đầu thi thử</h3>
+                        </div>
+                        <div class="panel-body">
+                            <p class="panel-desc">Mô phỏng kỳ thi trắc nghiệm thực tế với số lượng câu hỏi và thời gian giới hạn.</p>
+                            
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="exam-size">Số lượng câu:</label>
+                                    <select id="exam-size" class="form-select">
+                                        <option value="40">40 câu hỏi</option>
+                                        <option value="50" selected>50 câu hỏi</option>
+                                        <option value="100">100 câu hỏi</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="exam-time">Thời gian thi:</label>
+                                    <select id="exam-time" class="form-select">
+                                        <option value="30">30 phút</option>
+                                        <option value="45" selected>45 phút</option>
+                                        <option value="60">60 phút</option>
+                                        <option value="90">90 phút</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="motivation-quote" id="motivation-quote">
+                                <i class="fa-solid fa-quote-left text-cyan"></i>
+                                <p>"Lý luận biện chứng là chìa khóa mở ra tư duy hệ thống."</p>
+                            </div>
+
+                            <button class="btn btn-secondary btn-block" id="start-exam-btn">
+                                <i class="fa-solid fa-clipboard-question"></i> Bắt đầu bài thi thử
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reset Data Options -->
+                <div class="panel danger-panel glass animate-fade-in">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-triangle-exclamation"></i> Vùng nguy hiểm</h3>
+                    </div>
+                    <div class="panel-body">
+                        <p class="danger-desc">Xóa toàn bộ lịch sử học tập, câu hỏi đã lưu, câu hỏi làm sai để học lại từ đầu.</p>
+                        <button class="btn btn-danger" id="reset-data-btn">
+                            <i class="fa-solid fa-trash-can"></i> Đặt lại tất cả dữ liệu
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: PRACTICE MODE -->
+            <section class="app-view" id="practice-view">
+                <!-- Practice Config Header -->
+                <div class="practice-header glass">
+                    <div class="practice-config-info">
+                        <span class="badge" id="practice-mode-badge">Luyện tập</span>
+                        <h4 id="practice-current-range-text">Phạm vi: Toàn bộ câu hỏi</h4>
+                    </div>
+                    <div class="practice-actions">
+                        <button class="btn-icon" id="practice-bookmark-btn" aria-label="Lưu câu hỏi">
+                            <i class="fa-regular fa-bookmark"></i>
+                        </button>
+                        <button class="btn btn-outline" id="practice-back-btn">
+                            <i class="fa-solid fa-arrow-left-long"></i> Trở về
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Main Card -->
+                <div class="question-container animate-slide-in">
+                    <div class="question-card glass" id="active-question-card">
+                        <!-- Progress info inside card -->
+                        <div class="q-card-header">
+                            <span class="q-number" id="practice-q-number">Câu hỏi 1/581</span>
+                            <span class="q-id" id="practice-q-id">ID: #1</span>
+                        </div>
+
+                        <!-- Question Text -->
+                        <div class="q-text-container">
+                            <h3 class="q-text" id="practice-q-text">Đang tải câu hỏi...</h3>
+                        </div>
+
+                        <!-- Options List -->
+                        <div class="q-options" id="practice-options-list">
+                            <!-- Options will be generated dynamically -->
+                        </div>
+
+                        <!-- Explanation Area (Initially Hidden) -->
+                        <div class="explanation-box glass hidden" id="practice-explanation-box">
+                            <div class="exp-title">
+                                <i class="fa-solid fa-circle-info text-cyan"></i>
+                                <span>Giải thích & Ghi chú:</span>
+                            </div>
+                            <p class="exp-content" id="practice-explanation-text"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Navigation for Practice -->
+                <div class="practice-nav">
+                    <button class="btn btn-outline btn-nav" id="practice-prev-btn">
+                        <i class="fa-solid fa-chevron-left"></i> Câu trước
+                    </button>
+                    
+                    <button class="btn btn-secondary" id="practice-check-btn">
+                        <i class="fa-regular fa-eye"></i> Hiện đáp án
+                    </button>
+
+                    <button class="btn btn-outline btn-nav" id="practice-next-btn">
+                        Câu tiếp <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- VIEW 3: EXAM MODE -->
+            <section class="app-view" id="exam-view">
+                <!-- Exam Layout Grid -->
+                <div class="exam-layout">
+                    <!-- Left: Question & Answers -->
+                    <div class="exam-question-area">
+                        <!-- Exam Header -->
+                        <div class="exam-header glass">
+                            <div class="exam-info">
+                                <span class="badge exam">Thi thử</span>
+                                <span class="timer" id="exam-timer"><i class="fa-regular fa-clock"></i> --:--</span>
+                            </div>
+                            <div class="exam-actions">
+                                <button class="btn btn-danger" id="exam-submit-btn">
+                                    <i class="fa-solid fa-paper-plane"></i> Nộp bài thi
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Active Question Card -->
+                        <div class="question-container animate-fade-in">
+                            <div class="question-card glass" id="exam-question-card-inner">
+                                <div class="q-card-header">
+                                    <span class="q-number" id="exam-q-number">Câu hỏi 1/50</span>
+                                    <span class="q-id" id="exam-q-id">ID: #--</span>
+                                </div>
+
+                                <div class="q-text-container">
+                                    <h3 class="q-text" id="exam-q-text">Đang tải câu hỏi thi...</h3>
+                                </div>
+
+                                <div class="q-options" id="exam-options-list">
+                                    <!-- Dynamic -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer Nav for Exam -->
+                        <div class="practice-nav">
+                            <button class="btn btn-outline btn-nav" id="exam-prev-btn">
+                                <i class="fa-solid fa-chevron-left"></i> Câu trước
+                            </button>
+                            <button class="btn btn-outline btn-nav" id="exam-next-btn">
+                                Câu tiếp <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Sticky Status Sidebar -->
+                    <aside class="exam-status-sidebar glass">
+                        <div class="sidebar-block">
+                            <h4>Tiến độ làm bài</h4>
+                            <div class="exam-progress-circle-container">
+                                <span class="progress-text" id="exam-progress-count">0/50</span>
+                                <span class="progress-sub">Đã trả lời</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-block">
+                            <h4>Danh sách câu hỏi</h4>
+                            <div class="exam-question-grid" id="exam-question-grid">
+                                <!-- Grid of numbers (1 to N) generated dynamically -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- VIEW 4: EXAM RESULT SUMMARY -->
+            <section class="app-view" id="exam-result-view">
+                <div class="view-header text-center animate-fade-in">
+                    <h2 class="view-title">Kết quả thi thử</h2>
+                    <p class="view-subtitle" id="exam-result-time">Nộp bài lúc: --/--/-- --:--</p>
+                </div>
+
+                <!-- Result Score Board -->
+                <div class="result-board glass animate-fade-in">
+                    <div class="result-circle">
+                        <div class="result-circle-inner">
+                            <h2 id="result-score">0.0</h2>
+                            <span>Điểm số</span>
+                        </div>
+                    </div>
+
+                    <div class="result-stats">
+                        <div class="result-stat-item">
+                            <span class="stat-label">Số câu đúng</span>
+                            <span class="stat-value correct" id="result-correct-count">0</span>
+                        </div>
+                        <div class="result-stat-item">
+                            <span class="stat-label">Số câu sai</span>
+                            <span class="stat-value incorrect" id="result-wrong-count">0</span>
+                        </div>
+                        <div class="result-stat-item">
+                            <span class="stat-label">Chưa trả lời</span>
+                            <span class="stat-value unselected" id="result-unanswered-count">0</span>
+                        </div>
+                        <div class="result-stat-item">
+                            <span class="stat-label">Thời gian làm bài</span>
+                            <span class="stat-value time" id="result-time-taken">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Motivator Message -->
+                <div class="motivation-box glass animate-fade-in text-center">
+                    <h3 id="result-status-title">Chưa đạt yêu cầu!</h3>
+                    <p id="result-status-message">Hãy luyện tập thêm các câu làm sai để cải thiện kết quả.</p>
+                </div>
+
+                <!-- Action buttons -->
+                <div class="result-actions animate-fade-in">
+                    <button class="btn btn-primary" id="result-review-btn">
+                        <i class="fa-solid fa-list-check"></i> Xem lại chi tiết từng câu
+                    </button>
+                    <button class="btn btn-outline" id="result-exit-btn">
+                        <i class="fa-solid fa-house"></i> Quay về bảng điều khiển
+                    </button>
+                </div>
+
+                <!-- Exam Review Section (Appears when clicking "Xem lại") -->
+                <div class="exam-review-section hidden" id="exam-review-section">
+                    <h3 class="section-title"><i class="fa-solid fa-magnifying-glass"></i> Danh sách chi tiết câu hỏi thi</h3>
+                    <div class="review-questions-list" id="review-questions-list">
+                        <!-- Questions with correct/incorrect highlights will render here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: REVIEW WRONG & BOOKMARKED QUESTIONS -->
+            <section class="app-view" id="review-view">
+                <div class="view-header animate-fade-in">
+                    <h2 class="view-title">Ôn tập câu làm sai & câu đã lưu</h2>
+                    <p class="view-subtitle">Tập trung cải thiện các câu hỏi bạn thường làm sai hoặc cần lưu tâm đặc biệt.</p>
+                </div>
+
+                <!-- Selection tabs inside review view -->
+                <div class="review-tabs animate-fade-in">
+                    <button class="tab-btn active" id="tab-wrong-btn">
+                        <i class="fa-solid fa-circle-xmark text-danger"></i> Danh sách câu sai (<span id="wrong-count-badge">0</span>)
+                    </button>
+                    <button class="tab-btn" id="tab-bookmark-btn">
+                        <i class="fa-solid fa-bookmark text-pink"></i> Câu hỏi đã lưu (<span id="bookmark-count-badge">0</span>)
+                    </button>
+                </div>
+
+                <!-- List content -->
+                <div class="review-list-container animate-fade-in" id="review-list-container">
+                    <div class="empty-state glass" id="review-empty-state">
+                        <i class="fa-solid fa-face-smile text-cyan"></i>
+                        <h4>Không có câu hỏi nào trong danh sách này!</h4>
+                        <p>Tuyệt vời! Hãy tiếp tục học tập và làm bài thi thử để phát hiện thêm những lỗi sai.</p>
+                    </div>
+
+                    <div class="review-questions-cards" id="review-questions-cards">
+                        <!-- Dynamic list of questions -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: SEARCH & BROWSE QUESTIONS -->
+            <section class="app-view" id="search-view">
+                <div class="view-header animate-fade-in">
+                    <h2 class="view-title">Tra cứu & Xem toàn bộ câu hỏi</h2>
+                    <p class="view-subtitle">Tra cứu nhanh đáp án của toàn bộ 581 câu hỏi Triết học Mác-Lênin.</p>
+                </div>
+
+                <!-- Search Panel controls -->
+                <div class="search-panel glass animate-fade-in">
+                    <div class="search-bar-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" class="search-input" id="search-keyword" placeholder="Nhập từ khóa tìm kiếm trong câu hỏi hoặc đáp án...">
+                    </div>
+                    <div class="search-filters">
+                        <div class="filter-group">
+                            <label for="filter-range">Khoảng câu hỏi:</label>
+                            <select id="filter-range" class="form-select text-sm">
+                                <option value="all">Tất cả 581 câu</option>
+                                <option value="1-100">Câu 1 - 100</option>
+                                <option value="101-200">Câu 101 - 200</option>
+                                <option value="201-300">Câu 201 - 300</option>
+                                <option value="301-400">Câu 301 - 400</option>
+                                <option value="401-500">Câu 401 - 500</option>
+                                <option value="501-581">Câu 501 - 581</option>
+                            </select>
+                        </div>
+                        <div class="filter-group-stats">
+                            <span class="filter-results-count" id="search-results-count">Tìm thấy 581/581 câu hỏi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scrollable list of static questions -->
+                <div class="search-results-list animate-fade-in" id="search-results-list">
+                    <!-- 581 questions will render here as collapsible/scrollable elements -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Celebration Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Load parsed questions data -->
+    <script src="questions.js"></script>
+    <!-- Load main application logic script -->
+    <script src="app.js"></script>
+</body>
+</html>
